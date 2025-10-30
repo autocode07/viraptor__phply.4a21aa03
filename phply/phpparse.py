@@ -1553,14 +1553,28 @@ def p_namespace_name(p):
         p[0] = p[1]
 
 def p_encaps_list(p):
-    '''encaps_list : encaps_list encaps_var
-                   | empty'''
+    """encaps_list : encaps_list encaps_var
+                   | empty"""
     if len(p) == 3:
+        # We're extending an existing encaps_list with a new encaps_var
         if p[1] == '':
-            p[0] = p[2]
+            # If the list was empty, just process the new variable
+            p[0] = process_php_string_escapes(p[2])
         else:
-            p[0] = ast.BinaryOp('.', p[1], p[2], lineno=p.lineno(2))
+            if isinstance(p[1], string_type):
+                # If p[1] is just a string, concatenate with the new variable
+                p[0] = p[1] + process_php_string_escapes(p[2])
+            elif isinstance(p[1], ast.BinaryOp) and isinstance(p[1].right, string_type):
+                # If p[1] ends with a string, extend that string
+                p[0] = ast.BinaryOp('.', p[1].left, 
+                                  p[1].right + process_php_string_escapes(p[2]),
+                                  lineno=p[1].lineno)
+            else:
+                # Otherwise, create a new BinaryOp for concatenation
+                p[0] = ast.BinaryOp('.', p[1], process_php_string_escapes(p[2]),
+                                  lineno=p.lineno(2))
     else:
+        # Empty list case
         p[0] = ''
 
 def p_encaps_list_string(p):
