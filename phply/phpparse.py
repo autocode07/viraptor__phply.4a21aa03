@@ -729,7 +729,7 @@ def p_parameter_list(p):
     '''parameter_list : parameter_list COMMA parameter
                       | parameter'''
     if len(p) == 4:
-        p[0] = p[1] + [p[3]]
+        p[0] = [p[3]] + p[1]
     else:
         p[0] = [p[1]]
 
