@@ -236,12 +236,14 @@ def p_statement_break(p):
         p[0] = ast.Break(p[2], lineno=p.lineno(1))
 
 def p_statement_continue(p):
-    '''statement : CONTINUE SEMI
-                 | CONTINUE expr SEMI'''
+    """statement : CONTINUE SEMI
+                 | CONTINUE expr SEMI"""
     if len(p) == 3:
-        p[0] = ast.Continue(None, lineno=p.lineno(1))
+        # CONTINUE SEMI
+        p[0] = ('continue', None)
     else:
-        p[0] = ast.Continue(p[2], lineno=p.lineno(1))
+        # CONTINUE expr SEMI
+        p[0] = ('continue', p[2])
 
 def p_statement_return(p):
     '''statement : RETURN SEMI
