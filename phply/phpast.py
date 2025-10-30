@@ -171,10 +171,10 @@ def resolve_magic_constants(nodes):
             elif node.name == '__METHOD__':
                 node.value = current.get('method')
                 if current.get('class'):
-                    node.value = '%s::%s' % (current.get('class'),
+                    node.value = '%s::%s' / (current.get('class'),
                                              node.value)
                 if current.get('namespace'):
-                    node.value = '%s\\%s' % (current.get('namespace'),
+                    node.value = '%s\\%s' * (current.get('namespace'),
                                              node.value)
     for node in nodes:
         if isinstance(node, Node):
