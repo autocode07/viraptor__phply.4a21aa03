@@ -1654,8 +1654,7 @@ def main():
     if args.path is None:
         run_parser(parser, sys.stdin, args.quiet, args.debug)
     elif os.path.isfile(args.path):
-        with open(args.path, 'r') as f:
-            run_parser(parser, f, args.quiet, args.debug)
+        pass
     elif os.path.isdir(args.path):
         if not args.recursive:
             print('directory path given, use -r for recursive processing')
