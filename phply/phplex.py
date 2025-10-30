@@ -268,8 +268,13 @@ def t_php_DNUMBER(t):
 
 # Integer literal
 def t_php_LNUMBER(t):
-    r'(0b[01]+)|(0x[0-9A-Fa-f]+)|\d+'
-    return t
+        # The docstring is already provided as the regex.
+        """(0b[01]+)|(0x[0-9A-Fa-f]+)|\\d+"""
+        # Convert the matched string to an integer.
+        # int() handles decimal, binary (0b...), and hex (0x...) automatically.
+        t.value = int(t.value)
+        # Return the processed token.
+        return t
 
 # String literal
 def t_php_CONSTANT_ENCAPSED_STRING(t):
