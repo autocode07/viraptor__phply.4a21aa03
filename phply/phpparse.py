@@ -413,10 +413,6 @@ def p_foreach_statement(p):
 def p_switch_case_list(p):
     '''switch_case_list : LBRACE case_list RBRACE
                         | LBRACE SEMI case_list RBRACE'''
-    if len(p) == 4:
-        p[0] = p[2]
-    else:
-        p[0] = p[3]
 
 def p_switch_case_list_colon(p):
     '''switch_case_list : COLON case_list ENDSWITCH SEMI
