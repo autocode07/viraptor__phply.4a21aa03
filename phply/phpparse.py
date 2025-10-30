@@ -126,7 +126,7 @@ def p_top_statement_namespace(p):
         p[0] = ast.Namespace(p[2], p[4], lineno=p.lineno(1))
 
 def p_top_statement_constant(p):
-    'top_statement : CONST constant_declarations SEMI'
+    """top_statement : CONST constant_declarations SEMI"""
     p[0] = ast.ConstantDeclarations(p[2], lineno=p.lineno(1))
 
 def p_top_statement_use(p):
