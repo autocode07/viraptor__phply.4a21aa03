@@ -721,9 +721,12 @@ def p_member_modifier(p):
     p[0] = p[1].lower()
 
 def p_is_reference(p):
-    '''is_reference : AND
-                    | empty'''
-    p[0] = p[1] is not None
+    """is_reference : AND
+                    | empty"""
+    if len(p) == 2:
+        p[0] = True  # AND token present, so it's a reference
+    else:
+        p[0] = False  # empty, so not a reference
 
 def p_parameter_list(p):
     '''parameter_list : parameter_list COMMA parameter
