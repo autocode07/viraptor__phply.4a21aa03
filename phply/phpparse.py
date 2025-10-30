@@ -1049,8 +1049,6 @@ def p_expr_array(p):
     else:
         contents = p[2]
 
-    p[0] = ast.Array(contents, lineno=p.lineno(1))
-
 def p_array_pair_list(p):
     '''array_pair_list : empty
                        | non_empty_array_pair_list possible_comma'''
