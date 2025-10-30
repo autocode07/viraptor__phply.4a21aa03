@@ -603,12 +603,12 @@ def p_trait_statement(p):
     if len(p) == 9:
         p[0] = ast.Method(p[4], p[1], p[6], p[8], p[3], lineno=p.lineno(2))
     elif len(p) == 6:
-        p[0] = ast.TraitUse(p[2], p[4], lineno=p.lineno(1))
-    else:
         if p[1] == 'use':
             p[0] = ast.TraitUse(p[2], [], lineno=p.lineno(1))
         else:
             p[0] = ast.ClassVariables(p[1], p[2], lineno=p.lineno(3))
+    else:
+        p[0] = ast.TraitUse(p[2], p[4], lineno=p.lineno(1))
 
 def p_class_statement_list(p):
     '''class_statement_list : class_statement_list class_statement
